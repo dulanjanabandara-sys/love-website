@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dulanjana ❤️ Pooja Love World</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(to right,#ff758c,#ff7eb3);
+overflow-x:hidden;
+}
+
+h1{
+background:#ff3366;
+color:white;
+padding:15px;
+margin:0;
+}
+
+.section{
+background:white;
+margin:15px;
+padding:15px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+padding:8px 15px;
+background:#ff3366;
+color:white;
+border:none;
+border-radius:10px;
+margin:5px;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Dulanjana ❤️ Pooja Love World 💖</h1>
+
+<div class="section">
+<h2>💘 Anniversary Countdown</h2>
+<p id="countdown"></p>
+</div>
+
+<div class="section">
+<h2>💬 Daily Love Quote</h2>
+<p id="quote"></p>
+<button onclick="newQuote()">New Quote</button>
+</div>
+
+<div class="section">
+<h2>🎮 Love Click Game</h2>
+<p>Click hearts to increase love power 💕</p>
+<button onclick="addLove()">❤️ Click Me</button>
+<p>Love Power: <span id="loveScore">0</span></p>
+</div>
+
+<div class="section">
+<h2>🎉 Surprise</h2>
+<button onclick="surprise()">Click for Surprise</button>
+</div>
+
+<script>
+// Countdown
+let anniversary=new Date("2026-05-01");
+function updateCountdown(){
+let now=new Date();
+let diff=anniversary-now;
+let days=Math.floor(diff/(1000*60*60*24));
+document.getElementById("countdown").innerHTML=
+days+" days until our special day 💖";
+}
+setInterval(updateCountdown,1000);
+
+// Quotes
+let quotes=[
+"Pooja, you are my forever ❤️",
+"Every day with you is beautiful 💕",
+"You are my motivation 🌸",
+"I love you more than yesterday 💖"
+];
+
+function newQuote(){
+let random=Math.floor(Math.random()*quotes.length);
+document.getElementById("quote").innerHTML=quotes[random];
+}
+newQuote();
+
+// Love Game
+let score=0;
+function addLove(){
+score++;
+document.getElementById("loveScore").innerHTML=score;
+}
+
+// Surprise
+function surprise(){
+alert("Pooja, I love you forever 💍💖");
+}
+
+// Falling hearts
+function createHeart(){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
